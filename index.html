@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para una amiga increíble 💜</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6a00ff,#c77dff);
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* Tarjeta */
+.card{
+    position:relative;
+    z-index:10;
+    background:rgba(0,0,0,0.35);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+    max-width:420px;
+}
+
+h1{ color:#f3d9ff; }
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#b517ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{ background:#d633ff; }
+
+#mensaje{
+    margin-top:20px;
+    display:none;
+    font-size:18px;
+    color:#f8eaff;
+}
+
+/* FLORES */
+.flower{
+    position:absolute;
+    font-size:30px;
+    animation: float 12s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    from{
+        transform: translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform: translateY(-120vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Flores flotando -->
+<script>
+const flowers = ["🌸","🌺","💮","🌷"]; // lirios + hibiscus vibes
+
+for(let i=0;i<40;i++){
+    let f = document.createElement("div");
+    f.className = "flower";
+    f.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100 + "vw";
+    f.style.fontSize = (20 + Math.random()*30) + "px";
+    f.style.animationDuration = (8 + Math.random()*10) + "s";
+    f.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(f);
+}
+</script>
+
+<div class="card">
+    <h1>Feliz San Valentín 💜</h1>
+    <p>Tengo un mensaje para ti...</p>
+    <button onclick="mostrar()">Abrir</button>
+    <div id="mensaje">
+        <p>
+        Me gustan tus locuras, tu vibra y tu forma de ser.  
+        Gracias por siempre ser tú misma, por estar, por escuchar  
+        y por hacer los días más ligeros.  
+        Nunca cambies, eres una persona increíble 💫
+        </p>
+    </div>
+</div>
+
+<script>
+function mostrar(){
+    document.getElementById("mensaje").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
